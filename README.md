@@ -1,17 +1,59 @@
-# React + Vite
+# NetworkOS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A privacy-first dashboard that analyses your LinkedIn data export and turns it into structured relationship and opportunity insights. Everything runs in your browser.
 
-Currently, two official plugins are available:
+> **Status:** prototype. Core analysis views work; see [Known issues](#known-issues).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## The problem
 
-## React Compiler
+A LinkedIn network is a long, unstructured list. NetworkOS reads the official data export and helps answer: who in my network is relevant to my goals, who should I follow up with, and which companies and domains am I connected to?
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Upload the LinkedIn export ZIP; CSV files are extracted automatically
+- Connection classification by domain and priority scoring
+- Opportunity engine with a career-goal mode
+- Mentor and company intelligence (scores and a company map)
+- Message review and relationship pipeline
+- Profile audit
+- Local, rule-based network copilot
+- Dedicated privacy view
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Privacy
 
+NetworkOS does not scrape LinkedIn and does not send messages. The ZIP is processed client-side. A source search of `src/` finds no `fetch`, `XMLHttpRequest` or other network calls.
+
+## Tech stack
+
+React 19 · Vite · Tailwind CSS 4 · JSZip · ESLint
+
+## Project structure
+
+```
+src/
+  views/      page-level views (dashboard, connections, opportunities, company, pipeline, ...)
+  components/ shared UI (cards, charts, lists)
+  services/   scoring engines (opportunity, mentor, company)
+  lib/        CSV parsing, ZIP handling, normalisation, analytics, scoring
+  data/       rules and sample data
+```
+
+## Getting started
+
+```bash
+npm install
+npm run dev      # development server
+npm run build    # production build
+npm run lint
+```
+
+Request your data export from LinkedIn, then upload the ZIP in the app. Sample data is included for trying the interface.
+
+## Known issues
+
+- Production build must be verified on a case-sensitive file system (see issue tracker).
+- Lint reports a few unused variables.
+
+## Author
+
+Omkar Powar · [LinkedIn](https://www.linkedin.com/in/omkarpowar1/)
